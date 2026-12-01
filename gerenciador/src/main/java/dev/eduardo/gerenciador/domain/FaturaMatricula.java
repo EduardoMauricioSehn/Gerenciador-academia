@@ -13,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -27,7 +28,7 @@ public class FaturaMatricula {
     @Column(name = "data_vencimento")
     private LocalDate dataVencimento;
 
-    private Double valor;
+    private BigDecimal valor;
 
     @Column(name = "data_pagamento")
     private LocalDateTime dataPagamento;
@@ -58,11 +59,11 @@ public class FaturaMatricula {
         this.dataVencimento = dataVencimento;
     }
 
-    public Double getValor() {
+    public BigDecimal getValor() {
         return valor;
     }
 
-    public void setValor(Double valor) {
+    public void setValor(BigDecimal valor) {
         this.valor = valor;
     }
 

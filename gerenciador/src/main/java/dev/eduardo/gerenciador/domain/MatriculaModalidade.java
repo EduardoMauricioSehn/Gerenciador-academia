@@ -14,7 +14,7 @@ import jakarta.persistence.Table;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "matricula_modalidade")
+@Table(name = "matriculas_modalidades")
 public class MatriculaModalidade {
 
     @Id

@@ -16,7 +16,7 @@ public class Modalidade {
     private Long id;
 
     private String nome;
-    private Boolean ativo = true;
+    private Boolean ativa = true;
 
     public Long getId() {
         return id;
@@ -34,11 +34,11 @@ public class Modalidade {
         this.nome = nome;
     }
 
-    public Boolean getAtivo() {
-        return ativo;
+    public Boolean getAtiva() {
+        return ativa;
     }
 
-    public void setAtivo(Boolean ativo) {
-        this.ativo = ativo;
+    public void setAtiva(Boolean ativa) {
+        this.ativa = ativa;
     }
 }

@@ -1,0 +1,7 @@
+package dev.eduardo.gerenciador.repository;
+
+import dev.eduardo.gerenciador.domain.Plano;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PlanoRepository extends JpaRepository<Plano, Long> {
+}
