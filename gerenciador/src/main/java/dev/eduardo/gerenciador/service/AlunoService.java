@@ -3,6 +3,7 @@ package dev.eduardo.gerenciador.service;
 import dev.eduardo.gerenciador.domain.Aluno;
 import dev.eduardo.gerenciador.dto.AlunoRequest;
 import dev.eduardo.gerenciador.dto.AlunoResponse;
+import dev.eduardo.gerenciador.exception.RegraNegocioException;
 import dev.eduardo.gerenciador.repository.AlunoRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,7 +21,7 @@ public class AlunoService {
 
     public AlunoResponse cadastrar(AlunoRequest request) {
         if (alunoRepository.existsByEmail(request.email())) {
-            throw new RuntimeException("Email já cadastrado");
+            throw new RegraNegocioException("Email já cadastrado");
         }
 
         Aluno aluno = request.toEntity();
@@ -51,6 +52,6 @@ public class AlunoService {
     }
 
     private Aluno buscarEntidadePorId(Long id) {
-        return alunoRepository.findById(id).orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
+        return alunoRepository.findById(id).orElseThrow(() -> new RegraNegocioException("Aluno não encontrado"));
     }
 }
