@@ -1,5 +1,6 @@
 package dev.eduardo.gerenciador.controller;
 
+import dev.eduardo.gerenciador.dto.AlunoFiltroRequest;
 import dev.eduardo.gerenciador.dto.AlunoRequest;
 import dev.eduardo.gerenciador.dto.AlunoResponse;
 import dev.eduardo.gerenciador.service.AlunoService;
@@ -34,8 +35,8 @@ public class AlunoController {
     }
 
     @GetMapping
-    public Page<AlunoResponse> listar(Pageable pageable) {
-        return alunoService.listar(pageable);
+    public Page<AlunoResponse> listar(AlunoFiltroRequest filtro, Pageable pageable) {
+        return alunoService.listar(filtro, pageable);
     }
 
     @GetMapping("/{id}")
